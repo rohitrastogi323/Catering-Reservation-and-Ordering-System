@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - CaterDelight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 min-h-screen">
+  
+  <!-- Navbar (same as index) -->
+  <nav x-data="{ open: false, cartItems: window.app?.cart || [] }" class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 shadow-lg">
+    <!-- Same navbar HTML as index.html -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">CaterDelight</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 transition">Home</a>
+          <a href="menu.html" class="text-indigo-600 font-semibold border-b-2 border-indigo-600">Menu</a>
+          <a href="reservation.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 transition">Reservation</a>
+          <a href="order.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 transition" x-text="'Cart (' + cartItems.reduce((sum, item) => sum + item.quantity, 0) + ')'" data-cart-count></a>
+          <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 transition">Contact</a>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button x-data="{ darkMode: true }" @click="darkMode = !darkMode; $el.parentElement.parentElement.parentElement.parentElement.classList.toggle('dark')" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-indigo-500 hover:text-white transition">
+            <span x-show="!darkMode">🌙</span>
+            <span x-show="darkMode">☀️</span>
+          </button>
+          <div class="md:hidden">
+            <button @click="open = !open" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-indigo-500 hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div x-show="open" class="md:hidden" x-transition @click.away="open = false" class="bg-white dark:bg-gray-900 border-t">
+      <div class="px-4 pt-2 pb-3 space-y-1">
+        <!-- Mobile links same as index -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Menu Hero -->
+  <section class="pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 animate-fade-in-up">Our Exquisite Menu</h1>
+      <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed animate-fade-in-up animation-delay-200">Discover our carefully crafted dishes made with premium ingredients and culinary expertise</p>
+      
+      <!-- Search & Filter -->
+      <div class="flex flex-col lg:flex-row gap-4 max-w-2xl mx-auto mb-16 animate-fade-in-up animation-delay-400">
+        <input type="text" placeholder="Search dishes..." x-model="searchTerm" class="form-input flex-1 focus:ring-indigo-500">
+        <select x-model="selectedCategory" class="form-input">
+          <option value="">All Categories</option>
+          <option value="appetizers">Appetizers</option>
+          <option value="mains">Main Courses</option>
+          <option value="desserts">Desserts</option>
+          <option value="beverages">Beverages</option>
+        </select>
+        <button @click="filterMenu()" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-2xl font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-300">Filter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Grid -->
+  <section class="px-4 sm:px-6 lg:px-8 pb-24" x-data="{ 
+    menuItems: window.menuItems || [],
+    filteredItems: [],
+    searchTerm: '',
+    selectedCategory: '',
+    init() { this.filteredItems = this.menuItems; }
+  }">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" x-show="filteredItems.length">
+        <template x-for="item in filteredItems" :key="item.id">
+          <div class="group bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl p-6 shadow-xl hover:shadow-2xl hover:-translate-y-4 transition-all duration-500 border border-gray-200/50 dark:border-gray-700/50 animate-fade-in-up" style="animation-delay: calc(var(--index) * 0.1s)">
+            <div class="relative overflow-hidden rounded-2xl mb-6 h-48">
+<div class="w-full h-full bg-gradient-to-br from-indigo-400 to-purple-500 group-hover:scale-110 transition-transform duration-700 group-hover:brightness-110 flex items-center justify-center text-white text-lg font-bold rounded-2xl">🍽️</div>
+              <div class="absolute top-4 right-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-3 py-1 rounded-xl text-sm font-semibold shadow-lg"> <span x-text="item.category"></span> </div>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" x-text="item.name"></h3>
+              <p class="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent" x-text="'$' + item.price.toFixed(2) + ' /plate'"></p>
+              <button @click="window.app.addToCart(item)" data-add-to-cart=window.menuItems[0] class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 px-6 rounded-2xl font-bold text-lg hover:shadow-2xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 transform flex items-center justify-center space-x-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h18l-2 12H5L3 3zm2.43 10H18.57l-1.8-6H7.23l-1.8 6zM12 15a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+      
+      <!-- No results -->
+      <div x-show="!filteredItems.length" class="text-center py-24">
+        <div class="w-32 h-32 bg-gray-200 dark:bg-gray-700 rounded-3xl flex items-center justify-center mx-auto mb-8 animate-pulse">
+          <svg class="w-16 h-16 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485a2 2 0 01-2.828 0l-2.829-2.829a2 2 0 010-2.828L11 7.343z"></path>
+          </svg>
+        </div>
+        <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">No dishes found</h3>
+        <p class="text-xl text-gray-600 dark:text-gray-300">Try adjusting your search or filter criteria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-gradient-to-r from-indigo-600 to-purple-600">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Order?</h2>
+      <a href="order.html" class="inline-flex bg-white text-indigo-600 px-12 py-5 rounded-2xl font-bold text-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">View Cart & Checkout</a>
+    </div>
+  </section>
+
+  <!-- Same footer as index.html -->
+  <footer class="bg-gray-900 text-white py-12 px-4">
+    <!-- Footer content same as index -->
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    // Menu filtering logic
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('menuFilter', () => ({
+        searchTerm: '',
+        selectedCategory: '',
+        menuItems: window.menuItems || [],
+        filteredItems: [],
+        
+        init() {
+          this.filteredItems = this.menuItems;
+        },
+        
+        filterMenu() {
+          this.filteredItems = this.menuItems.filter(item => {
+            const matchesSearch = item.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+                                 item.category.toLowerCase().includes(this.searchTerm.toLowerCase());
+            const matchesCategory = !this.selectedCategory || item.category === this.selectedCategory;
+            return matchesSearch && matchesCategory;
+          });
+        }
+      }));
+    });
+  </script>
+</body>
+</html>

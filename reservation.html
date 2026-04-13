@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation - CaterDelight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800 min-h-screen">
+  
+  <!-- Navbar (consistent) -->
+  <!-- Same navbar structure as other pages -->
+
+  <!-- Reservation Hero -->
+  <section class="pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 bg-clip-text text-transparent mb-6 animate-fade-in-up">Book Your Event</h1>
+      <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed animate-fade-in-up animation-delay-200">Secure your perfect catering experience. Choose date, time, and menu preferences.</p>
+    </div>
+  </section>
+
+  <!-- Reservation Form -->
+  <section class="px-4 sm:px-6 lg:px-8 py-24">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl shadow-2xl p-12 border border-gray-200/50 dark:border-gray-700/50">
+        <form id="reservationForm" class="space-y-8 max-w-2xl mx-auto">
+          
+          <!-- Basic Info -->
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Full Name *</label>
+              <input type="text" name="name" required class="form-input" placeholder="John Doe">
+            </div>
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Phone Number *</label>
+              <input type="tel" name="phone" required class="form-input" placeholder="+1 (555) 123-4567">
+            </div>
+          </div>
+
+          <!-- Event Details -->
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Event Type *</label>
+              <select name="eventType" required class="form-input">
+                <option value="">Select Event</option>
+                <option value="wedding">Wedding</option>
+                <option value="corporate">Corporate Event</option>
+                <option value="birthday">Birthday Party</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Estimated Guests</label>
+              <input type="number" name="guests" min="10" max="1000" class="form-input" placeholder="50">
+            </div>
+          </div>
+
+          <!-- Date & Time -->
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Event Date *</label>
+              <input type="text" id="eventDate" name="date" required class="form-input" placeholder="Select date">
+            </div>
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Preferred Time Slot</label>
+              <select name="timeSlot" class="form-input">
+                <option value="">Select time</option>
+                <option value="breakfast">Breakfast (8AM-11AM)</option>
+                <option value="lunch">Lunch (11AM-3PM)</option>
+                <option value="dinner">Dinner (5PM-10PM)</option>
+                <option value="cocktail">Cocktail (6PM-11PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Menu Preferences -->
+          <div>
+            <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Menu Preferences</label>
+            <div class="grid md:grid-cols-3 gap-4 mb-4">
+              <label class="flex items-center p-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl hover:border-emerald-400 transition-all cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-900/30">
+                <input type="checkbox" name="vegetarian" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 mr-3">
+                <span class="font-medium text-gray-900 dark:text-white">Vegetarian Options</span>
+              </label>
+              <label class="flex items-center p-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl hover:border-emerald-400 transition-all cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-900/30">
+                <input type="checkbox" name="vegan" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 mr-3">
+                <span class="font-medium text-gray-900 dark:text-white">Vegan Options</span>
+              </label>
+              <label class="flex items-center p-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl hover:border-emerald-400 transition-all cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-900/30">
+                <input type="checkbox" name="glutenFree" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 mr-3">
+                <span class="font-medium text-gray-900 dark:text-white">Gluten-Free</span>
+              </label>
+            </div>
+            <textarea name="specialRequests" rows="4" class="form-input" placeholder="Any special dietary requirements or requests..."></textarea>
+          </div>
+
+          <!-- Contact & Submit -->
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-lg font-semibold text-gray-900 dark:text-white mb-3">Email *</label>
+              <input type="email" name="email" required class="form-input" placeholder="john@example.com">
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-6 px-8 rounded-2xl font-bold text-xl hover:shadow-2xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center space-x-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                <span>Book Reservation</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Availability Info -->
+      <div class="mt-20 grid md:grid-cols-2 gap-12">
+        <div class="bg-gradient-to-br from-emerald-500/10 to-teal-500/10 backdrop-blur-xl rounded-3xl p-10 border border-emerald-200/50 dark:border-emerald-800/50">
+          <h3 class="text-2xl font-bold text-emerald-800 dark:text-emerald-200 mb-6 flex items-center">
+            <svg class="w-8 h-8 mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976c.419-.491.672-1.102.723-1.745a3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+            Availability
+          </h3>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center p-4 bg-white/50 dark:bg-gray-800/50 rounded-2xl">
+              <span>Next 7 days</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">✅ Available</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-white/50 dark:bg-gray-800/50 rounded-2xl">
+              <span>Weekends</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">📅 High Demand</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-gradient-to-r from-orange-400/20 to-red-400/20 rounded-2xl border border-orange-300">
+              <span>Large events (>200)</span>
+              <span class="font-bold text-orange-700">⚠️ Limited Slots</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-gradient-to-br from-purple-500/10 to-indigo-500/10 backdrop-blur-xl rounded-3xl p-10 border border-purple-200/50 dark:border-purple-800/50">
+          <h3 class="text-2xl font-bold text-purple-800 dark:text-purple-200 mb-6">What’s Included</h3>
+          <ul class="space-y-3 text-lg">
+            <li class="flex items-start"><span class="w-6 h-6 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold mr-3 mt-0.5 flex-shrink-0">✓</span>Menu Consultation</li>
+            <li class="flex items-start"><span class="w-6 h-6 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold mr-3 mt-0.5 flex-shrink-0">✓</span>Custom Menu Planning</li>
+            <li class="flex items-start"><span class="w-6 h-6 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold mr-3 mt-0.5 flex-shrink-0">✓</span>Staff & Equipment</li>
+            <li class="flex items-start"><span class="w-6 h-6 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold mr-3 mt-0.5 flex-shrink-0">✓</span>Setup & Cleanup</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+
+  <script src="script.js" defer></script>
+  <script>
+    // Flatpickr date picker with availability
+    flatpickr('#eventDate', {
+      dateFormat: 'Y-m-d',
+      minDate: 'today',
+      disable: [
+        // Simulate booked dates
+        function(date) {
+          // Disable weekends for demo (customize as needed)
+          return (date.getDay() === 0 || date.getDay() === 6) && date.getDate() > 7;
+        }
+      ],
+      onReady: function(selectedDates, dateStr, instance) {
+        instance.calendarContainer.classList.add('rounded-2xl', 'shadow-2xl', 'border', 'border-gray-200', 'dark:border-gray-700');
+      }
+    });
+  </script>
+</body>
+</html>

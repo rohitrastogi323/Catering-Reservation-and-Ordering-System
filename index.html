@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" x-data="{ darkMode: true, cartItems: JSON.parse(localStorage.getItem('cart') || '[]'), toggleDark() { this.darkMode = !this.darkMode; document.documentElement.classList.toggle('dark'); localStorage.theme = this.darkMode ? 'dark' : 'light'; } }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CaterDelight - Premium Catering Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 min-h-screen font-sans transition-all duration-300">
+  
+  <!-- Navbar -->
+  <nav x-data="{ open: false }" class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 shadow-lg border-b border-gray-200 dark:border-gray-700 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">CaterDelight</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
+          <a href="menu.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Menu</a>
+          <a href="reservation.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Reservation</a>
+          <a href="order.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition" x-text="'Cart (' + cartItems.length + ')'"></a>
+          <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contact</a>
+        </div>
+        <div class="flex items-center space-x-4 md:space-x-6">
+          <button @click="toggleDark()" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-500 hover:text-white transition">
+            <span x-show="!darkMode" class="block">🌙</span>
+            <span x-show="darkMode" class="block">☀️</span>
+          </button>
+          <div class="md:hidden">
+            <button @click="open = !open" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-500 hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div x-show="open" x-transition @click.away="open = false" class="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+      <div class="px-4 pt-2 pb-3 space-y-1">
+        <a href="index.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+        <a href="menu.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">Menu</a>
+        <a href="reservation.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">Reservation</a>
+        <a href="order.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400" x-text="'Cart (' + cartItems.length + ')'"></a>
+        <a href="contact.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center">
+      <h1 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 animate-fade-in-up">Premium Catering<br>for Every Occasion</h1>
+      <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">Delight your guests with our exquisite cuisine, impeccable service, and customizable menus. From intimate gatherings to grand celebrations.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
+        <a href="reservation.html" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-12 py-4 rounded-2xl font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 transform hover:-translate-y-1">Book Now</a>
+        <a href="menu.html" class="border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 px-12 py-4 rounded-2xl font-semibold text-lg hover:bg-indigo-600 hover:text-white transition-all duration-300 hover:shadow-xl">View Menu</a>
+      </div>
+    </div>
+    <!-- Hero Image -->
+    <div class="mt-20 grid md:grid-cols-2 gap-12 items-center">
+      <div class="relative">
+        <div class="bg-gradient-to-br from-indigo-400/20 to-purple-400/20 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/20">
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Why Choose Us?</h3>
+          <ul class="space-y-3 text-lg text-gray-700 dark:text-gray-300">
+            <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>5-Star Rated Service</li>
+            <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>Fresh Ingredients</li>
+            <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>Customizable Menus</li>
+            <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>24/7 Support</li>
+          </ul>
+        </div>
+      </div>
+<div class="w-full h-80 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-3xl shadow-2xl hover:scale-105 transition-transform duration-500 flex items-center justify-center text-white text-4xl font-bold rounded-b-none md:rounded-b-3xl">🍽️ Catering</div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent mb-6">Our Services</h2>
+        <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Tailored catering solutions for weddings, corporate events, birthdays, and more.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="group cursor-pointer hover:scale-105 transition-all duration-300 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-700 p-8 rounded-3xl shadow-xl hover:shadow-2xl border border-indigo-100 dark:border-gray-600">
+          <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-500 mx-auto">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Wedding Catering</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-center leading-relaxed">Make your special day unforgettable with our elegant wedding menus and flawless execution.</p>
+        </div>
+        <div class="group cursor-pointer hover:scale-105 transition-all duration-300 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 p-8 rounded-3xl shadow-xl hover:shadow-2xl border border-emerald-100 dark:border-gray-600">
+          <div class="w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-500 mx-auto">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Corporate Events</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-center leading-relaxed">Professional catering for conferences, meetings, and team celebrations that impress.</p>
+        </div>
+        <div class="group cursor-pointer hover:scale-105 transition-all duration-300 bg-gradient-to-br from-pink-50 to-rose-50 dark:from-gray-800 dark:to-gray-700 p-8 rounded-3xl shadow-xl hover:shadow-2xl border border-pink-100 dark:border-gray-600">
+          <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-500 mx-auto">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Private Parties</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-center leading-relaxed">Personalized menus for birthdays, anniversaries, and family gatherings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Menu -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Featured Dishes</h2>
+        <p class="text-xl text-indigo-100 max-w-2xl mx-auto">Our chef's specials that are customer favorites</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group relative bg-white/20 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/30 hover:bg-white/40 transition-all duration-500 hover:scale-105 hover:-translate-y-4">
+div class="w-full h-48 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center text-white text-xl font-bold">🐟 Salmon</div
+          <h3 class="text-2xl font-bold text-white mb-3">Grilled Salmon</h3>
+          <p class="text-indigo-100 mb-6">$45.99 / plate</p>
+          <a href="menu.html" class="inline-flex items-center bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-2xl font-semibold hover:bg-white hover:text-indigo-600 transition-all duration-300 group-hover:shadow-xl">View Menu</a>
+        </div>
+        <div class="group relative bg-white/20 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/30 hover:bg-white/40 transition-all duration-500 hover:scale-105 hover:-translate-y-4">
+div class="w-full h-48 bg-gradient-to-br from-red-400 to-amber-500 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center text-white text-xl font-bold">🥩 Beef</div
+          <h3 class="text-2xl font-bold text-white mb-3">Beef Wellington</h3>
+          <p class="text-indigo-100 mb-6">$89.99 / plate</p>
+          <a href="menu.html" class="inline-flex items-center bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-2xl font-semibold hover:bg-white hover:text-indigo-600 transition-all duration-300 group-hover:shadow-xl">View Menu</a>
+        </div>
+        <div class="group relative bg-white/20 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/30 hover:bg-white/40 transition-all duration-500 hover:scale-105 hover:-translate-y-4">
+div class="w-full h-48 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center text-white text-xl font-bold">🍮 Tiramisu</div
+          <h3 class="text-2xl font-bold text-white mb-3">Classic Tiramisu</h3>
+          <p class="text-indigo-100 mb-6">$12.99 / serving</p>
+          <a href="menu.html" class="inline-flex items-center bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-2xl font-semibold hover:bg-white hover:text-indigo-600 transition-all duration-300 group-hover:shadow-xl">View Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-indigo-50 dark:from-gray-900 dark:to-gray-800">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent mb-6">What Our Clients Say</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl p-10 shadow-2xl border border-gray-200/50 dark:border-gray-700/50 hover:shadow-3xl transition-all duration-500">
+          <div class="flex items-center mb-6">
+div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full mr-4 flex items-center justify-center text-white text-sm font-bold border-4 border-indigo-200 dark:border-indigo-800">SJ</div
+            <div>
+              <h4 class="font-semibold text-gray-900 dark:text-white">Sarah Johnson</h4>
+              <p class="text-indigo-600 dark:text-indigo-400">Wedding Client</p>
+            </div>
+          </div>
+          <p class="text-lg text-gray-700 dark:text-gray-300 italic leading-relaxed">"CaterDelight made our wedding absolutely perfect! The food was exquisite and the service impeccable. Highly recommend for any event!"</p>
+          <div class="flex mt-8">
+            <span class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</span>
+          </div>
+        </div>
+        <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl p-10 shadow-2xl border border-gray-200/50 dark:border-gray-700/50 hover:shadow-3xl transition-all duration-500">
+          <div class="flex items-center mb-6">
+div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full mr-4 flex items-center justify-center text-white text-sm font-bold border-4 border-emerald-200 dark:border-emerald-800">MC</div
+            <div>
+              <h4 class="font-semibold text-gray-900 dark:text-white">Mike Chen</h4>
+              <p class="text-emerald-600 dark:text-emerald-400">Corporate Client</p>
+            </div>
+          </div>
+          <p class="text-lg text-gray-700 dark:text-gray-300 italic leading-relaxed">"Outstanding catering for our company retreat. Everyone raved about the food quality and presentation. Professional team!"</p>
+          <div class="flex mt-8">
+            <span class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-indigo-600 to-purple-600">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Get Started?</h2>
+      <p class="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">Let's create a memorable dining experience for your next event</p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <a href="reservation.html" class="bg-white text-indigo-600 px-12 py-5 rounded-2xl font-bold text-xl hover:shadow-2xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 bg-opacity-90 backdrop-blur-sm">Make Reservation</a>
+        <a href="order.html" class="border-2 border-white text-white px-12 py-5 rounded-2xl font-bold text-xl hover:bg-white hover:text-indigo-600 transition-all duration-300 hover:shadow-2xl hover:scale-105">Order Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">CaterDelight</h3>
+        <p class="text-gray-400 mb-6 leading-relaxed">Premium catering services for all occasions with exceptional taste and service.</p>
+        <div class="flex space-x-4">
+          <a href="#" class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center hover:bg-indigo-500 transition">📘</a>
+          <a href="#" class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center hover:bg-purple-500 transition">🐦</a>
+          <a href="#" class="w-10 h-10 bg-pink-600 rounded-lg flex items-center justify-center hover:bg-pink-500 transition">📷</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+        <ul class="space-y-3 text-gray-400">
+          <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="menu.html" class="hover:text-white transition">Menu</a></li>
+          <li><a href="reservation.html" class="hover:text-white transition">Reservation</a></li>
+          <li><a href="order.html" class="hover:text-white transition">Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-lg font-semibold mb-6">Services</h4>
+        <ul class="space-y-3 text-gray-400">
+          <li><a href="#" class="hover:text-white transition">Wedding</a></li>
+          <li><a href="#" class="hover:text-white transition">Corporate</a></li>
+          <li><a href="#" class="hover:text-white transition">Private Parties</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-lg font-semibold mb-6">Contact Info</h4>
+        <div class="space-y-3 text-gray-400">
+          <p>📞 +1 (555) 123-4567</p>
+          <p>✉️ hello@caterdelight.com</p>
+          <p>📍 123 Catering St, Food City</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+      <p>&copy; 2024 CaterDelight. All rights reserved. | Designed with ❤️ for perfect events.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    // Init dark mode from localStorage
+    if (localStorage.theme === 'dark' || (!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+    
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js');
+    }
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Fade in animation observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+        }
+      });
+    });
+
+    document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
